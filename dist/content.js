@@ -1,0 +1,1 @@
+(()=>{"use strict";chrome.storage.sync.get(["blockedSites"],o=>{var e;const t=null!==(e=o.blockedSites)&&void 0!==e?e:[];window.location.href,t.some(o=>window.location.hostname.includes(o))&&(window.location.href=chrome.runtime.getURL("blocked.html"))})})();

@@ -1,0 +1,30 @@
+version: "3"
+
+services:
+  build-extension:
+    image: node:18
+    container_name: productivity-suite-builder
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: >
+      sh -c "
+      npm install &&
+      npm run build &&
+      apt-get update &&
+      apt-get install -y zip &&
+      zip -r productivity_suite.zip
+      dist
+      src
+      manifest.json
+      popup.html
+      options.html
+      newtab.html
+      blocked.html
+      package.json
+      package-lock.json
+      webpack.config.js
+      tsconfig.json
+      README.md
+      .env.example
+      "
